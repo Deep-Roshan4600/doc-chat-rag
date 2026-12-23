@@ -1,6 +1,27 @@
 # RAG Document Chat
 
-The finished app from the RAG & vector databases video: upload your documents on the left, chat with them on the right, and get answers with citations. It runs on Supabase's free tier and Google's Gemini free tier.
+Upload documents, ask questions about them, and get answers with citations. The app uses Supabase for its database and Edge Functions, and Gemini for embeddings and answers.
+
+## Workflow
+
+```mermaid
+flowchart LR
+  subgraph Ingestion[Document ingestion]
+    A[Select a document] --> B[ingest function]
+    B --> C[Split into chunks]
+    C --> D[Gemini creates embeddings]
+    D --> E[(Supabase: documents and document_chunks)]
+  end
+
+  subgraph Question[Question and answer]
+    F[Ask a question] --> G[chat function]
+    G --> H[Gemini embeds the question]
+    H --> I[Postgres hybrid_search finds relevant chunks]
+    E --> I
+    I --> J[Gemini writes an answer from the chunks]
+    J --> K[Answer with citations]
+  end
+```
 
 ## What's in here
 
